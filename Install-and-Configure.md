@@ -41,5 +41,8 @@ To use all features of Android LiveBroadcast API SDK grant system permissions by
             .build()
 
         LiveBroadcast.initialize(liveBroadcasterConfig)
+        LiveBroadcastUI.configure()
 
 ```
+Note: Please configure LiveBroadcast before LiveBroadcastUI as show in above code snippet
+
