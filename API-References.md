@@ -16,3 +16,6 @@ These APIs are client based which are independent of Broadcast object.
 
 ## Broadcast Related APIs
 These APIs are broadcast based.
+
+## Note: 
+Both APIs will be called using LiveBroadcast instance.
