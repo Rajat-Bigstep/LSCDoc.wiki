@@ -1,7 +1,7 @@
 ---
-id: android-lsc-sdk-configuration
-title: Configuration
-sidebar_label: Configuration
+id: android-lsc-sdk-install-configure
+title: Install and Configure
+sidebar_label: Install and Configure
 ---
 
 To integrate SDK in your Project, you need to first configure SDK with keys and Store Url.
