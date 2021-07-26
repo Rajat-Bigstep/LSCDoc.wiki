@@ -1,5 +1,5 @@
 ---
-id: android-lsc-sdk-authentication
+id: lsc-android-sdk-authentication
 title: Authentication
 sidebar_label: Authentication
 ---
