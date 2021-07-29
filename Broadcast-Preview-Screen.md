@@ -13,7 +13,7 @@ On Preview screen, once you have fetched the event, You can show its basic infor
 
 ### Step 1: Import SDKs
 
-```swift
+```
 import com.livebroadcasterapi.*
 ```
 ### Step 2: Fetch Broadcast
@@ -38,9 +38,6 @@ Call `getBroadcastDetail` function to fetch the Broadcast data.
                 }
             })
 
-    // Subscribe Broadcast for Real time events
-    self.broadcast?.subscribeEvents()
-
 ```
 
 ### Step 3: Fetch Broadcast Products
@@ -57,13 +54,12 @@ Call `getBroadcastDetail` function to fetch the Broadcast data.
 ```
 
 ### Step 4: Subscribe Broadcast for real time events
-BroadcastItemResponse.subscribeEvents()
 
 Click here to get full Guide for Real Time Events.
 
 To get real time updates related to broadcasts, implement LiveBroadcasterEventStatusHandler on your Live Broadcast class and add 'addEventStatusHandler' callback in the onCreate method.
 
-```swift
+```
 class PreviewActivity : AppCompatActivity(),LiveBroadcasterEventStatusHandler , Player.EventListener{
 
 LiveBroadcast.getInstance().addEventStatusHandler(this)
