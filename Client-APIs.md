@@ -172,7 +172,7 @@ apiClient.getBroadcastDetail(broadcastId,object : CompletionHandler<BroadcastIte
 Create a guest user to send Chat messages and reactions in a public broadcast
 
 **Function**
-```swift
+```
   apiClient.createGuestUser(displayName, object : CompletionHandler<CreateUserResponse,LiveBroadcastError>{
   }
 ```
