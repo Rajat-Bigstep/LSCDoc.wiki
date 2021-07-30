@@ -44,12 +44,9 @@ To get the broadcast object, call `getBroadcastDetail` method of SDK.
 Get Broadcast Detail
 
 ```
-  private val lscApi : LiveBroadcastApi by lazy {
-        LiveBroadcast.getInstance().getLiveBroadcasterApiClient()
-    }
 
     private fun callBroadcastDetailApi(broadcastId:String) {
-        lscApi.getBroadcastDetail(broadcastId,object : CompletionHandler<BroadcastItemResponse,LiveBroadcastError> {
+        LiveBroadcast.getApiInstance().getBroadcastDetail(broadcastId,object : CompletionHandler<BroadcastItemResponse,LiveBroadcastError> {
             override fun onSuccess(result: BroadcastItemResponse) {
 
             }
@@ -74,7 +71,7 @@ To notify that you have start watching broadcast, call `startWatchingBroadcast` 
  **Note: `startWatchingConversation` is necessary to send chat message. If you didn't call this method, you will get error while sending chat messages.**
 
  ```
-        lscApi.startWatchingBroadcast(broadCastId,object :CompletionHandler<ResponseBody,LiveBroadcastError>{
+        LiveBroadcast.getApiInstance().startWatchingBroadcast(broadCastId,object :CompletionHandler<ResponseBody,LiveBroadcastError>{
             override fun onSuccess(result: ResponseBody) {
            }
 
@@ -84,7 +81,8 @@ To notify that you have start watching broadcast, call `startWatchingBroadcast` 
  ```
 
  ```swift
-        lscApi.startWatchingConversation(conversationId,object :CompletionHandler<RequestResponse,LiveBroadcastError>{
+        LiveBroadcast.getApiInstance().startWatchingConversation(conversationId,object:CompletionHandler<RequestResponse,LiveBroadcastError> 
+           {
             override fun onSuccess(result: RequestResponse) {
            }
 
@@ -143,9 +141,9 @@ To implement other features, please check API Reference Guides.
 
 To fetch messages which were sent before you join the broadcast, call loadChatMessages method of broadcast model.
 
-```swift
+```
     private fun getChatMessages() {
-        apiClient.getMessages(conversationId,object : CompletionHandler<List<MessageListResponse>,LiveBroadcastError>{
+        LiveBroadcast.getApiInstance().getMessages(conversationId,object : CompletionHandler<List<MessageListResponse>,LiveBroadcastError>{
             override fun onSuccess(result: List<MessageListResponse>) {
 
             }
@@ -161,7 +159,7 @@ To fetch messages which were sent before you join the broadcast, call loadChatMe
 ```
 val reaction = "heart"
 val broadCastId = "fgff4543kgdflgdf6854ggf"
-        apiClient.addReaction(broadCastId,reaction,object : CompletionHandler<ResponseBody,LiveBroadcastError>{
+        LiveBroadcast.getApiInstance().addReaction(broadCastId,reaction,object : CompletionHandler<ResponseBody,LiveBroadcastError>{
             override fun onSuccess(result: ResponseBody) {
               //Handle success result
             }
@@ -193,7 +191,7 @@ val currentUserRole = LiveBroadcast.getInstance().getUserRole()
     // If condition is true
         // Create Guest User
      val displayName = "Andrew Symonds"
-            apiClient.createGuestUser(displayName, object : CompletionHandler<CreateUserResponse,LiveBroadcastError>{
+            LiveBroadcast.getApiInstance().createGuestUser(displayName, object : CompletionHandler<CreateUserResponse,LiveBroadcastError>{
             override fun onSuccess(result: CreateUserResponse) {
               //Handle success response
             }
@@ -211,7 +209,7 @@ val currentUserRole = LiveBroadcast.getInstance().getUserRole()
         commentData.body = message
         commentData.conversationId = conversationId
         commentData.type = "normal"
-        apiClient.sendMessage(commentData,object : CompletionHandler<ResponseBody,LiveBroadcastError>{
+        LiveBroadcast.getApiInstance().sendMessage(commentData,object : CompletionHandler<ResponseBody,LiveBroadcastError>{
             override fun onSuccess(result: ResponseBody) {
                //Handle success result
             }
@@ -230,7 +228,7 @@ val currentUserRole = LiveBroadcast.getInstance().getUserRole()
         commentData.body = message
         commentData.conversationId = conversationId
         commentData.type = "normal"
-        apiClient.sendMessage(commentData,object : CompletionHandler<ResponseBody,LiveBroadcastError>{
+        LiveBroadcast.getApiInstance().sendMessage(commentData,object : CompletionHandler<ResponseBody,LiveBroadcastError>{
             override fun onSuccess(result: ResponseBody) {
                //Handle success result
             }
@@ -269,11 +267,6 @@ class LiveEventActivity : AppCompatActivity(), LiveBroadcastProductsListingAdapt
     LiveBroadcasterEventStatusHandler, UserConnectionInterface {
     private lateinit var broadCastId: String
 
-    private val apiClient:LiveBroadcastApiClient by lazy {
-        LiveBroadcast.getInstance().getLiveBroadcasterApiClient()
-    }
-
-
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)
         setContentView(R.layout.activity_live_event)
@@ -293,7 +286,7 @@ class LiveEventActivity : AppCompatActivity(), LiveBroadcastProductsListingAdapt
      * Get event detail api
      */
     private fun callBroadcastDetailApi(broadcastId:String) {
-        apiClient.getBroadcastDetail(broadcastId,object : CompletionHandler<BroadcastItemResponse,LiveBroadcastError> {
+        LiveBroadcast.getApiInstance().getBroadcastDetail(broadcastId,object : CompletionHandler<BroadcastItemResponse,LiveBroadcastError> {
             override fun onSuccess(result: BroadcastItemResponse) {
 
             }
@@ -328,7 +321,7 @@ class LiveEventActivity : AppCompatActivity(), LiveBroadcastProductsListingAdapt
      * Call Create Guest User Api
      */
     private fun callCreateGuestUserApi(guestUserName: String, comment: String) {
-        apiClient.createGuestUser(guestUserName, object : CompletionHandler<CreateUserResponse,LiveBroadcastError>{
+        LiveBroadcast.getApiInstance().createGuestUser(guestUserName, object : CompletionHandler<CreateUserResponse,LiveBroadcastError>{
             override fun onSuccess(result: CreateUserResponse) {
            
             }
@@ -356,7 +349,8 @@ class LiveEventActivity : AppCompatActivity(), LiveBroadcastProductsListingAdapt
      * Call stop watching conversation api
      */
     private fun stopWatchingLiveConversation() {
-        apiClient.stopWatchingConversation(conversationId,object : CompletionHandler<RequestResponse,LiveBroadcastError>{
+        LiveBroadcast.getApiInstance().stopWatchingConversation(conversationId,object :CompletionHandler<RequestResponse,LiveBroadcastError> 
+           {
             override fun onSuccess(result: RequestResponse) {
             }
 
@@ -371,7 +365,7 @@ class LiveEventActivity : AppCompatActivity(), LiveBroadcastProductsListingAdapt
      * Call stop watching broadcast api
      */
     private fun stopWatchingLiveBroadcast() {
-        apiClient.stopWatchingBroadcast(broadCastId,object : CompletionHandler<ResponseBody,LiveBroadcastError>{
+        LiveBroadcast.getApiInstance().stopWatchingBroadcast(broadCastId,object : CompletionHandler<ResponseBody,LiveBroadcastError>{
             override fun onSuccess(result: ResponseBody) {
             
             }
@@ -386,7 +380,8 @@ class LiveEventActivity : AppCompatActivity(), LiveBroadcastProductsListingAdapt
      * Call start watching conversation api
      */
     private fun startWatchingLiveConversation() {
-        apiClient.startWatchingConversation(conversationId,object :CompletionHandler<RequestResponse,LiveBroadcastError>{
+        LiveBroadcast.getApiInstance().startWatchingConversation(conversationId,object:CompletionHandler<RequestResponse,LiveBroadcastError> 
+          {
             override fun onSuccess(result: RequestResponse) {
              
             }
@@ -401,7 +396,7 @@ class LiveEventActivity : AppCompatActivity(), LiveBroadcastProductsListingAdapt
      * Call start watching broadcast api
      */
     private fun startWatchingLiveBroadcast() {
-        apiClient.startWatchingBroadcast(broadCastId,object :CompletionHandler<ResponseBody,LiveBroadcastError>{
+        LiveBroadcast.getApiInstance().startWatchingBroadcast(broadCastId,object :CompletionHandler<ResponseBody,LiveBroadcastError>{
             override fun onSuccess(result: ResponseBody) {
              
             }
@@ -417,7 +412,7 @@ class LiveEventActivity : AppCompatActivity(), LiveBroadcastProductsListingAdapt
      * Call get messages api
      */
     private fun getChatMessages() {
-        apiClient.getMessages(conversationId,object : CompletionHandler<List<MessageListResponse>,LiveBroadcastError>{
+        LiveBroadcast.getApiInstance().getMessages(conversationId,object : CompletionHandler<List<MessageListResponse>,LiveBroadcastError>{
             override fun onSuccess(result: List<MessageListResponse>) {
 
             }
