@@ -21,13 +21,8 @@ import com.livebroadcasterapi.*
 Call `getBroadcastDetail` function to fetch the Broadcast data.
 
 ```
-     private val apiClient:LiveBroadcastApiClient by lazy {
-        LiveBroadcast.getInstance().getLiveBroadcasterApiClient()
-    }
-    
-     
      val broadcastId = "354df6f1-e2fc-11eb-ba07-791f5f0cd584"
-     apiClient.getBroadcastDetail(broadcastId,object : CompletionHandler<BroadcastItemResponse,LiveBroadcastError> {
+     LiveBroadcast.getApiInstance().getBroadcastDetail(broadcastId,object : CompletionHandler<BroadcastItemResponse,LiveBroadcastError> {
                 override fun onSuccess(result: List<BroadcastItemResponse>) {
                    //Handle success response
                   
@@ -42,7 +37,7 @@ Call `getBroadcastDetail` function to fetch the Broadcast data.
 
 ### Step 3: Fetch Broadcast Products
 ```
- apiClient.getProducts(LiveBroadcast.getInstance().getStoreUrl().toString(),productsIds,
+            LiveBroadcast.getApiInstance().getProducts(LiveBroadcast.getInstance().getStoreUrl().toString(),productsIds,
             object : CompletionHandler<ProductItemsResponse,LiveBroadcastError> {
             override fun onSuccess(result: ProductItemsResponse) { 
                 }
@@ -85,10 +80,6 @@ class PreviewActivity : AppCompatActivity(),LiveBroadcasterEventStatusHandler , 
     private val TAG = PreviewActivity::class.java.canonicalName
     lateinit var player: SimpleExoPlayer
     lateinit var playerView: PlayerView
-
-    private val apiClient: LiveBroadcastApi by lazy {
-        LiveBroadcast.getInstance().getLiveBroadcasterApiClient()
-    }
 
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)
@@ -176,7 +167,7 @@ class PreviewActivity : AppCompatActivity(),LiveBroadcasterEventStatusHandler , 
      * Get event detail api
      */
     private fun callEventDetailApi(broadcastId:String) {
-        apiClient.getBroadcastDetail(broadcastId,object : CompletionHandler<BroadcastItemResponse,LiveBroadcastError> {
+        LiveBroadcast.getApiInstance().getBroadcastDetail(broadcastId,object : CompletionHandler<BroadcastItemResponse,LiveBroadcastError> {
             override fun onSuccess(result: BroadcastItemResponse) {
 
             }
@@ -191,7 +182,7 @@ class PreviewActivity : AppCompatActivity(),LiveBroadcasterEventStatusHandler , 
      * Get product list api
      */
     private fun getProductList() {
-          apiClient.getProducts(LiveBroadcast.getInstance().getStoreUrl().toString(),productsIds,
+          LiveBroadcast.getApiInstance().getProducts(LiveBroadcast.getInstance().getStoreUrl().toString(),productsIds,
             object : CompletionHandler<ProductItemsResponse,LiveBroadcastError> {
             override fun onSuccess(result: ProductItemsResponse) { 
                 }
