@@ -20,11 +20,8 @@ import com.livebroadcasterapi.*
 Call `getBroadcastDetail` function to fetch the Broadcast data.
 
 ```
-   private val apiClient:LiveBroadcastApiClient by lazy {
-        LiveBroadcast.getInstance().getLiveBroadcasterApiClient()
-    }
    val broadcastId = "354df6f1-e2fc-11eb-ba07-791f5f0cd584"
-     apiClient.getBroadcastDetail(broadcastId,object : CompletionHandler<BroadcastItemResponse,LiveBroadcastError> {
+     LiveBroadcast.getApiInstance().getBroadcastDetail(broadcastId,object : CompletionHandler<BroadcastItemResponse,LiveBroadcastError> {
                 override fun onSuccess(result: List<BroadcastItemResponse>) {
                 }
 
@@ -36,7 +33,7 @@ Call `getBroadcastDetail` function to fetch the Broadcast data.
 
 ### Step 3: Fetch Broadcast Products
 ```
- apiClient.getProducts(LiveBroadcast.getInstance().getStoreUrl().toString(),productsIds,
+ LiveBroadcast.getApiInstance().getProducts(LiveBroadcast.getInstance().getStoreUrl().toString(),productsIds,
             object : CompletionHandler<ProductItemsResponse,LiveBroadcastError> {
             override fun onSuccess(result: ProductItemsResponse) { 
             }
@@ -48,7 +45,7 @@ Call `getBroadcastDetail` function to fetch the Broadcast data.
 
 ### Step 4: Fetch Chat Messages
 ```
-apiClient.getMessages(conversationId,object : CompletionHandler<List<MessageListResponse>,LiveBroadcastError>{
+LiveBroadcast.getApiInstance().getMessages(conversationId,object : CompletionHandler<List<MessageListResponse>,LiveBroadcastError>{
             override fun onSuccess(result: List<MessageListResponse>) {
             }
 
@@ -85,10 +82,6 @@ class CompletedBroadcastPlayerActivity : Activity(),LiveBroadcastProductsListing
     private lateinit var streamUrl : String
     private lateinit var player: SimpleExoPlayer
     private lateinit var playerView: PlayerView
-
-    private val apiClient:LiveBroadcastApiClient by lazy {
-        LiveBroadcast.getInstance().getLiveBroadcasterApiClient()
-    }
 
 
     override fun onCreate(savedInstanceState: Bundle?) {
@@ -189,7 +182,7 @@ class CompletedBroadcastPlayerActivity : Activity(),LiveBroadcastProductsListing
      * Get messages api
      */
     private fun getChatMessages() {
-        apiClient.getMessages(conversationId,object : CompletionHandler<List<MessageListResponse>,LiveBroadcastError> {
+        LiveBroadcast.getApiInstance().getMessages(conversationId,object : CompletionHandler<List<MessageListResponse>,LiveBroadcastError> {
             override fun onSuccess(result: List<MessageListResponse>) {    
             }
 
@@ -202,7 +195,7 @@ class CompletedBroadcastPlayerActivity : Activity(),LiveBroadcastProductsListing
      * Get products api
      */
     private fun getProductList() {
-            apiClient.getProducts(
+            LiveBroadcast.getApiInstance().getProducts(
                 LiveBroadcast.getInstance().getStoreUrl().toString(),
                 productsIds,
                 object : CompletionHandler<ProductItemsResponse,LiveBroadcastError> {
