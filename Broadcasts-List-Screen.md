@@ -38,9 +38,6 @@ private var recording: Boolean?=null
 ### All Broadcasts
 
 ```
- private val lscApi: LiveBroadcastApi by lazy {
-        LiveBroadcast.getInstance().getLiveBroadcasterApiClient()
-    }
 
  val liveBroadcastListQueryBuilder = LiveBroadcastListQueryBuilder.Builder()
             .setLimit(50)
@@ -48,7 +45,7 @@ private var recording: Boolean?=null
             .setSort(LiveBroadcastConstants.DESC)
             .build()
 
- lscApi.getBroadcasts(
+ LiveBroadcast.getApiInstance().getBroadcasts(
            liveBroadcastListQueryBuilder,
             object : CompletionHandler<List<BroadcastItemResponse>,LiveBroadcastError> {
                 override fun onSuccess(result: List<BroadcastItemResponse>) {
@@ -71,7 +68,7 @@ private var recording: Boolean?=null
             .setSort(LiveBroadcastConstants.DESC)
             .build()
 
- lscApi.getBroadcasts(
+ LiveBroadcast.getApiInstance().getBroadcasts(
            liveBroadcastListQueryBuilder,
             object : CompletionHandler<List<BroadcastItemResponse>,LiveBroadcastError> {
                 override fun onSuccess(result: List<BroadcastItemResponse>) {
@@ -94,7 +91,7 @@ private var recording: Boolean?=null
             .setSort(LiveBroadcastConstants.DESC)
             .build()
 
- lscApi.getBroadcasts(
+ LiveBroadcast.getApiInstance().getBroadcasts(
            liveBroadcastListQueryBuilder,
             object : CompletionHandler<List<BroadcastItemResponse>,LiveBroadcastError> {
                 override fun onSuccess(result: List<BroadcastItemResponse>) {
@@ -117,7 +114,7 @@ private var recording: Boolean?=null
             .setSort(LiveBroadcastConstants.DESC)
             .build()
 
- lscApi.getBroadcasts(
+ LiveBroadcast.getApiInstance().getBroadcasts(
            liveBroadcastListQueryBuilder,
             object : CompletionHandler<List<BroadcastItemResponse>,LiveBroadcastError> {
                 override fun onSuccess(result: List<BroadcastItemResponse>) {
@@ -233,9 +230,6 @@ class LiveEventsFragment : Fragment(), EventsBroadCastListingAdapter.IRecyclerVi
     LiveBroadcasterEventStatusHandler {
 
     private lateinit var mContext :Context
-    private val lscApi: LiveBroadcastApi by lazy {
-        LiveBroadcast.getInstance().getLiveBroadcasterApiClient()
-    }
 
     override fun onAttach(context: Context) {
         super.onAttach(context)
@@ -273,7 +267,7 @@ class LiveEventsFragment : Fragment(), EventsBroadCastListingAdapter.IRecyclerVi
             .setSort(LiveBroadcastConstants.DESC)
             .build()
 
-        lscApi.getBroadcasts(
+        LiveBroadcast.getApiInstance().getBroadcasts(
            liveBroadcastListQueryBuilder,
             object : CompletionHandler<List<BroadcastItemResponse>,LiveBroadcastError> {
                 override fun onSuccess(result: List<BroadcastItemResponse>) {
@@ -359,9 +353,6 @@ class UpcomingEventsFragment : Fragment(), EventsBroadCastListingAdapter.IRecycl
     LiveBroadcasterEventStatusHandler {
 
     private lateinit var mContext :Context
-    private val lscApi: LiveBroadcastApi by lazy {
-        LiveBroadcast.getInstance().getLiveBroadcasterApiClient()
-    }
 
     override fun onAttach(context: Context) {
         super.onAttach(context)
@@ -399,7 +390,7 @@ class UpcomingEventsFragment : Fragment(), EventsBroadCastListingAdapter.IRecycl
             .setSort(LiveBroadcastConstants.DESC)
             .build()
 
-        lscApi.getBroadcasts(
+        LiveBroadcast.getApiInstance().getBroadcasts(
            liveBroadcastListQueryBuilder,
             object : CompletionHandler<List<BroadcastItemResponse>,LiveBroadcastError> {
                 override fun onSuccess(result: List<BroadcastItemResponse>) {
@@ -485,9 +476,6 @@ class PastEventsFragment : Fragment(), EventsBroadCastListingAdapter.IRecyclerVi
     LiveBroadcasterEventStatusHandler {
 
     private lateinit var mContext :Context
-    private val lscApi: LiveBroadcastApi by lazy {
-        LiveBroadcast.getInstance().getLiveBroadcasterApiClient()
-    }
 
     override fun onAttach(context: Context) {
         super.onAttach(context)
@@ -525,7 +513,7 @@ class PastEventsFragment : Fragment(), EventsBroadCastListingAdapter.IRecyclerVi
             .setSort(LiveBroadcastConstants.DESC)
             .build()
 
-        lscApi.getBroadcasts(
+        LiveBroadcast.getApiInstance().getBroadcasts(
            liveBroadcastListQueryBuilder,
             object : CompletionHandler<List<BroadcastItemResponse>,LiveBroadcastError> {
                 override fun onSuccess(result: List<BroadcastItemResponse>) {
