@@ -10,7 +10,6 @@ sidebar_label: Configuration
         val liveBroadcastConfig = LiveBroadcastConfig.Builder(this)
             .setAccessToken(LiveBroadcast.getAccessToken()?:"")
             .setPublicKey("YOUR_CHANNELIZE_PUBLIC_KEY")
-            .setStoreUrl("YOUR_SHOPPIFY_STORE_URL")
             .setLoggingEnabled(false)
             .build()
 
